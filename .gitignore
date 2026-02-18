@@ -1,0 +1,17 @@
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# DB local (persistência dos dados)
+db.json
+
+.env
+.env.* 
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

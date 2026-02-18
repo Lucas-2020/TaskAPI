@@ -1,0 +1,183 @@
+{
+    "_type": "export",
+    "__export_format": 4,
+    "__export_date": "2026-02-18T00:00:00.000Z",
+    "__export_source": "insomnia.desktop.app:v2024.0.0",
+    "resources": [
+        {
+            "_id": "wrk_crud_tasks",
+            "_type": "workspace",
+            "name": "CRUD Tarefas API",
+            "description": "Testes do CRUD de tarefas (Node.js)",
+            "scope": "collection"
+        },
+        {
+            "_id": "env_base",
+            "_type": "environment",
+            "parentId": "wrk_crud_tasks",
+            "name": "Base Environment",
+            "data": {
+                "base_url": "http://localhost:3333",
+                "task_id": ""
+            }
+        },
+        {
+            "_id": "fld_tasks",
+            "_type": "request_group",
+            "parentId": "wrk_crud_tasks",
+            "name": "Tasks",
+            "description": "Rotas do CRUD"
+        },
+        {
+            "_id": "req_create_task",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "POST /tasks (Create)",
+            "method": "POST",
+            "url": "{{ _.base_url }}/tasks",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"title\": \"Task Insomnia 01\",\n  \"description\": \"Criada via Insomnia\"\n}"
+            }
+        },
+        {
+            "_id": "req_list_tasks",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "GET /tasks (List all)",
+            "method": "GET",
+            "url": "{{ _.base_url }}/tasks",
+            "headers": []
+        },
+        {
+            "_id": "req_list_tasks_search",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "GET /tasks?search= (Filter search)",
+            "method": "GET",
+            "url": "{{ _.base_url }}/tasks?search=insomnia",
+            "headers": []
+        },
+        {
+            "_id": "req_list_tasks_title",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "GET /tasks?title= (Filter title)",
+            "method": "GET",
+            "url": "{{ _.base_url }}/tasks?title=Task",
+            "headers": []
+        },
+        {
+            "_id": "req_list_tasks_description",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "GET /tasks?description= (Filter description)",
+            "method": "GET",
+            "url": "{{ _.base_url }}/tasks?description=Insomnia",
+            "headers": []
+        },
+        {
+            "_id": "req_update_task",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "PUT /tasks/:id (Update title/description)",
+            "method": "PUT",
+            "url": "{{ _.base_url }}/tasks/{{ _.task_id }}",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"title\": \"Task Insomnia 01 (editada)\",\n  \"description\": \"Atualizada via PUT no Insomnia\"\n}"
+            }
+        },
+        {
+            "_id": "req_toggle_complete",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "PATCH /tasks/:id/complete (Toggle complete)",
+            "method": "PATCH",
+            "url": "{{ _.base_url }}/tasks/{{ _.task_id }}/complete",
+            "headers": []
+        },
+        {
+            "_id": "req_delete_task",
+            "_type": "request",
+            "parentId": "fld_tasks",
+            "name": "DELETE /tasks/:id (Delete)",
+            "method": "DELETE",
+            "url": "{{ _.base_url }}/tasks/{{ _.task_id }}",
+            "headers": []
+        },
+        {
+            "_id": "fld_negative",
+            "_type": "request_group",
+            "parentId": "wrk_crud_tasks",
+            "name": "Negativos (validações)",
+            "description": "Testes de erro / validação"
+        },
+        {
+            "_id": "req_create_invalid",
+            "_type": "request",
+            "parentId": "fld_negative",
+            "name": "POST /tasks (Missing fields -> 400)",
+            "method": "POST",
+            "url": "{{ _.base_url }}/tasks",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"title\": \"\",\n  \"description\": \"\"\n}"
+            }
+        },
+        {
+            "_id": "req_update_notfound",
+            "_type": "request",
+            "parentId": "fld_negative",
+            "name": "PUT /tasks/:id (Not found -> 404)",
+            "method": "PUT",
+            "url": "{{ _.base_url }}/tasks/00000000-0000-0000-0000-000000000000",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"title\": \"Teste\",\n  \"description\": \"Teste\"\n}"
+            }
+        },
+        {
+            "_id": "req_delete_notfound",
+            "_type": "request",
+            "parentId": "fld_negative",
+            "name": "DELETE /tasks/:id (Not found -> 404)",
+            "method": "DELETE",
+            "url": "{{ _.base_url }}/tasks/00000000-0000-0000-0000-000000000000",
+            "headers": []
+        },
+        {
+            "_id": "req_patch_notfound",
+            "_type": "request",
+            "parentId": "fld_negative",
+            "name": "PATCH /tasks/:id/complete (Not found -> 404)",
+            "method": "PATCH",
+            "url": "{{ _.base_url }}/tasks/00000000-0000-0000-0000-000000000000/complete",
+            "headers": []
+        }
+    ]
+}
