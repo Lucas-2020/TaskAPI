@@ -36,7 +36,7 @@ API simples em **Node.js (Express)** para gerenciamento de tarefas (**CRUD compl
 
 • 📄 `tasks.csv` → arquivo CSV de exemplo para importação
 
-• 📄 `insomnia-tests.json` (exemplo) → coleção do Insomnia com as rotas
+• 📄 `CRUD_INSOMNIA.json` (exemplo) → coleção do Insomnia com as rotas
 
 -------------------------------------------//-------------------------------------------
 
